@@ -31,13 +31,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.pjasoft.libraryapp.models.books
 import com.pjasoft.libraryapp.screens.components.Header
 import com.pjasoft.libraryapp.screens.components.PopularBook
 import com.pjasoft.libraryapp.ui.theme.LibraryAppTheme
 
 @Composable
-fun BooksScreen(innerPadding: PaddingValues){
+fun BooksScreen(
+    innerPadding: PaddingValues,
+    navController: NavController
+){
     val colors = MaterialTheme.colorScheme
     LazyColumn(
         modifier = Modifier
@@ -64,7 +69,10 @@ fun BooksScreen(innerPadding: PaddingValues){
                 ) {
                     items(books){ book ->
                         PopularBook(
-                            book = book
+                            book = book,
+                            onClick = {
+                                navController.navigate("books/${book.id}")
+                            }
                         )
                     }
                 }
@@ -89,7 +97,8 @@ fun BooksScreen(innerPadding: PaddingValues){
 fun HomeScreenPreview(){
     LibraryAppTheme {
         BooksScreen(
-            innerPadding = PaddingValues(10.dp)
+            innerPadding = PaddingValues(10.dp),
+            navController = rememberNavController()
         )
     }
 }

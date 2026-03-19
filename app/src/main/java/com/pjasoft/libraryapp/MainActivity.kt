@@ -11,9 +11,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.pjasoft.libraryapp.screens.BookDetailScreen
 import com.pjasoft.libraryapp.screens.BooksScreen
 import com.pjasoft.libraryapp.ui.theme.LibraryAppTheme
-
+//Intents
+// Compose Navigation 3
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,7 +28,32 @@ class MainActivity : ComponentActivity() {
         setContent {
             LibraryAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    BooksScreen(innerPadding)
+                    val navController = rememberNavController()
+                    NavHost(startDestination = "books", navController = navController){
+                        composable(route = "books") {
+                            BooksScreen(
+                                innerPadding = innerPadding,
+                                navController = navController
+                            )
+                        }
+                        composable(
+                            route = "books/{id}",
+                            arguments = listOf(
+                                navArgument("id"){
+                                    type = NavType.IntType
+                                    nullable = false
+                                }
+                            )
+                        ) { backStack ->
+                            //BackStack
+                            val bookId = backStack.arguments?.getInt("id") ?: 0
+                            BookDetailScreen(
+                                innerPadding = innerPadding,
+                                bookId = bookId
+                            )
+                        }
+                    }
+
                 }
             }
         }
